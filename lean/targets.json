@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-070925-90DA-two-pinhole-camera-image-variety-equations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For two variable pinhole cameras, let $X_n$ be the Zariski closure of the image of the rational map\n$$\n\\Theta_{3,(2,2),n}\\colon (\\mathbb P^3)^n\\times(\\mathbb P^{11})^2\n\\dashrightarrow (\\mathbb P^2\\times\\mathbb P^2)^n,\\qquad\n(q_\\bullet,A_1,A_2)\\longmapsto ([A_1q_j],[A_2q_j])_{j=1}^n .\n$$\nFor $p=([x_j],[y_j])_{j=1}^n$, let $M(p)$ be the $n\\times9$ matrix with row $j$ equal to $(x_j\\otimes y_j)^{\\mathsf T}$. Index its columns by the coordinate pairs $(a,b)$ of $x_j$ and $y_j$ in lexicographic order. For each choice $I$ of eight distinct rows, let $c_I$ have entry $(-1)^k\\det M_{I,\\widehat{k}}$ in column $k$ (numbered from $0$), where $M_{I,\\widehat{k}}$ is formed by retaining the rows in $I$ and deleting column $k$. Form the $3\\times3$ matrix $F_I$ with $(F_I)_{ba}=(c_I)_{(a,b)}$.\n\nFor every integer $n>8$ and every such $p$, is $p\\in X_n$ equivalent to the vanishing of all $9\\times9$ minors of $M(p)$ and all the eight-point determinants $\\det F_I$?",
+          "title": "Set-theoretic equations for the two pinhole camera image variety",
+          "value": "An affirmative answer gives a polynomial membership test for the closed image with two variable cameras using the image coordinates alone."
+        },
+        "zh": {
+          "statement": "设 $X_n$ 为两台可变针孔相机的有理成像映射之像的 Zariski 闭包。该映射为\n$$\n\\Theta_{3,(2,2),n}\\colon (\\mathbb P^3)^n\\times(\\mathbb P^{11})^2\n\\dashrightarrow (\\mathbb P^2\\times\\mathbb P^2)^n,\\qquad\n(q_\\bullet,A_1,A_2)\\longmapsto ([A_1q_j],[A_2q_j])_{j=1}^n .\n$$\n给定 $p=([x_j],[y_j])_{j=1}^n$，令 $M(p)$ 为第 $j$ 行等于 $(x_j\\otimes y_j)^{\\mathsf T}$ 的 $n\\times9$ 矩阵。列用 $x_j$ 与 $y_j$ 的坐标对 $(a,b)$ 按字典序编号。每选取八个互异的行组成 $I$，构造向量 $c_I$，其第 $k$ 个分量（从 $0$ 编号）为 $(-1)^k\\det M_{I,\\widehat{k}}$，其中 $M_{I,\\widehat{k}}$ 由保留 $I$ 中的行并删除第 $k$ 列得到。再令 $3\\times3$ 矩阵 $F_I$ 的元素满足 $(F_I)_{ba}=(c_I)_{(a,b)}$。\n\n对每个整数 $n>8$ 和每个这样的配置 $p$，$p\\in X_n$ 是否等价于 $M(p)$ 的所有 $9\\times9$ 子式及所有八点行列式 $\\det F_I$ 同时为零？",
+          "title": "两台针孔相机像簇的集合论方程",
+          "value": "若命题成立，只用图像点的坐标即可通过多项式方程判定配置是否属于两台可变相机的成像闭包。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Alstad",
+          "Timothy Duff",
+          "Mordechai Katzman"
+        ],
+        "locator": "Example 4.6, PDF pp. 14–15, especially the question after Eq. (38) on p. 15. Definition 4.1 and Eq. (27) on p. 12 define the imaging map.",
+        "path": "README.md",
+        "prior_credit": "Alstad, Duff, and Katzman give the eight-point hypersurface equation in Eq. (38) and pose the question for n > 8. TrureTuring proves the set-theoretic equivalence for every n ≥ 9 in D5.S3.Geometry.FlatlandImageEquations.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "661bbb8af57f0edf439a2f60f4f328877f669d03",
+        "sha256": "be743bbbcdcb37cc35d2e1b2d872a76fd7fe5555c5aaf58578ed972962211da1"
+      },
+      "state": "preparing",
+      "target_digest": "74cc3ac73dae320e8bb647b4c71fef8c62e604dce297bbc24185bfa5678afb45"
+    }
+  }
 }
