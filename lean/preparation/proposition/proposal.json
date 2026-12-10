@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work over $\\mathbb C$. Each $A_i$ is a nonzero $3\\times4$ matrix considered up to scale. The same pair of cameras is used for all $n$ world points, and the rational map is evaluated where $A_iq_j\\ne0$ for every $i,j$.",
+      "id": "complex-camera-domain",
+      "lean_fragment": "noncomputable def TwoPinholeImage.ImagingDomain (n : ℕ) :=\n  {s : (Fin n → (Projectivization ℂ (Fin 4 → ℂ))) × (Fin 2 → (Projectivization ℂ (Matrix (Fin 3) (Fin 4) ℂ))) //\n    ∀ j : Fin n, ∀ i : Fin 2, (s.2 i).rep *ᵥ (s.1 j).rep ≠ 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Theta_{3,(2,2),n}\\colon (\\mathbb P^3)^n\\times(\\mathbb P^{11})^2\n\\dashrightarrow (\\mathbb P^2\\times\\mathbb P^2)^n,\\qquad\n(q_\\bullet,A_1,A_2)\\longmapsto ([A_1q_j],[A_2q_j])_{j=1}^n .\n$$",
+      "id": "imaging-map",
+      "lean_fragment": "noncomputable def TwoPinholeImage.theta {n : ℕ}\n    (s : TwoPinholeImage.ImagingDomain n) :\n    (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ)) :=\n  fun j i => Projectivization.mk ℂ ((s.val.2 i).rep *ᵥ (s.val.1 j).rep) (s.property j i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For two variable pinhole cameras, let $X_n$ be the Zariski closure of the image of the rational map",
+      "id": "closed-image",
+      "lean_fragment": "noncomputable def TwoPinholeImage.imageClosure (n : ℕ) :\n    Set ((Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) :=\n  {p | ∀ f : (MvPolynomial ((Fin n × Fin 2) × Fin 3) ℂ),\n    TwoPinholeImage.Multihomogeneous f →\n    (∀ s : TwoPinholeImage.ImagingDomain n,\n      MvPolynomial.eval (TwoPinholeImage.coordinates (TwoPinholeImage.theta s)) f = 0) →\n    MvPolynomial.eval (TwoPinholeImage.coordinates p) f = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p=([x_j],[y_j])_{j=1}^n$, let $M(p)$ be the $n\\times9$ matrix with row $j$ equal to $(x_j\\otimes y_j)^{\\mathsf T}$. Index its columns by the coordinate pairs $(a,b)$ of $x_j$ and $y_j$ in lexicographic order.",
+      "id": "segre-matrix",
+      "lean_fragment": "noncomputable def TwoPinholeImage.segreMatrix {n : ℕ}\n    (p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) : Matrix (Fin n) (Fin 9) ℂ :=\n  fun j k => (p j 0).rep ((finProdFinEquiv : Fin 3 × Fin 3 ≃ Fin 9).symm k).1 *\n    (p j 1).rep ((finProdFinEquiv : Fin 3 × Fin 3 ≃ Fin 9).symm k).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each choice $I$ of eight distinct rows, let $c_I$ have entry $(-1)^k\\det M_{I,\\widehat{k}}$ in column $k$ (numbered from $0$), where $M_{I,\\widehat{k}}$ is formed by retaining the rows in $I$ and deleting column $k$. Form the $3\\times3$ matrix $F_I$ with $(F_I)_{ba}=(c_I)_{(a,b)}$.",
+      "id": "eight-point-cofactor",
+      "lean_fragment": "noncomputable def TwoPinholeImage.cofactorMatrix {n : ℕ}\n    (p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) (I : Fin 8 ↪ Fin n) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  fun b a =>\n    TwoPinholeImage.signedCofactor\n      ((TwoPinholeImage.segreMatrix p).submatrix I id) (finProdFinEquiv (a,b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vectors $x_j$ and $y_j$ are any nonzero homogeneous representatives.",
+      "id": "homogeneous-representatives",
+      "lean_fragment": "noncomputable def TwoPinholeImage.segreMatrix {n : ℕ}\n    (p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) : Matrix (Fin n) (Fin 9) ℂ :=\n  fun j k => (p j 0).rep ((finProdFinEquiv : Fin 3 × Fin 3 ≃ Fin 9).symm k).1 *\n    (p j 1).rep ((finProdFinEquiv : Fin 3 × Fin 3 ≃ Fin 9).symm k).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n>8$ and every such $p$, is $p\\in X_n$ equivalent to the vanishing of all $9\\times9$ minors of $M(p)$ and all the eight-point determinants $\\det F_I$?",
+      "id": "set-theoretic-equivalence",
+      "lean_fragment": "/-- Every 9 by 9 Segre minor and every eight-point cofactor determinant vanish. -/\ndef TwoPinholeImage.equations {n : ℕ}\n    (p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) : Prop :=\n  (∀ J : Fin 9 ↪ Fin n, Matrix.det ((TwoPinholeImage.segreMatrix p).submatrix J id) = 0) ∧\n  (∀ I : Fin 8 ↪ Fin n, Matrix.det (TwoPinholeImage.cofactorMatrix p I) = 0)\n\n/-- The set-theoretic question in Example 4.6 for every configuration with n > 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 9 ≤ n →\n    ∀ p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ)),\n      p ∈ TwoPinholeImage.imageClosure n ↔ TwoPinholeImage.equations p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-661bbb8af57f0edf439a2f60f4f328877f669d03",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a uniform equivalence on arbitrary complex projective configurations. It spells out the cofactor polynomial at every eight-point restriction, with rank-deficient blocks included.",
+      "credit": "Colin Alstad, Timothy Duff, and Mordechai Katzman pose the question in Example 4.6. The supplied affirmative formal result is TrureTuring’s D5.S3.Geometry.FlatlandImageEquations.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The paper finds a hypersurface equation for eight correspondences. The set-theoretic question asks whether testing that equation on every eight-point subset together with every maximal Segre minor characterizes the closed image for larger configurations.",
+      "statement": "For two variable pinhole cameras, let $X_n$ be the Zariski closure of the image of the rational map\n$$\n\\Theta_{3,(2,2),n}\\colon (\\mathbb P^3)^n\\times(\\mathbb P^{11})^2\n\\dashrightarrow (\\mathbb P^2\\times\\mathbb P^2)^n,\\qquad\n(q_\\bullet,A_1,A_2)\\longmapsto ([A_1q_j],[A_2q_j])_{j=1}^n .\n$$\nFor $p=([x_j],[y_j])_{j=1}^n$, let $M(p)$ be the $n\\times9$ matrix with row $j$ equal to $(x_j\\otimes y_j)^{\\mathsf T}$. Index its columns by the coordinate pairs $(a,b)$ of $x_j$ and $y_j$ in lexicographic order. For each choice $I$ of eight distinct rows, let $c_I$ have entry $(-1)^k\\det M_{I,\\widehat{k}}$ in column $k$ (numbered from $0$), where $M_{I,\\widehat{k}}$ is formed by retaining the rows in $I$ and deleting column $k$. Form the $3\\times3$ matrix $F_I$ with $(F_I)_{ba}=(c_I)_{(a,b)}$.\n\nFor every integer $n>8$ and every such $p$, is $p\\in X_n$ equivalent to the vanishing of all $9\\times9$ minors of $M(p)$ and all the eight-point determinants $\\det F_I$?",
+      "title": "Set-theoretic equations for the two pinhole camera image variety"
+    },
+    "zh": {
+      "contribution": "目标用带符号余子式具体写出每个八点限制的多项式，并对所有复射影像点配置陈述双向等价，涵盖选块秩不足的情形。",
+      "credit": "集合论提问出自 Colin Alstad、Timothy Duff 与 Mordechai Katzman 的例 4.6。肯定方向的形式化解答归于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 D5.S3.Geometry.FlatlandImageEquations.result。",
+      "motivation": "原文给出了八对对应点的超曲面方程。本题问超过八对时，对各八点子集施加这一方程，并令全部 Segre 最大子式为零，能否判定闭像成员关系。",
+      "statement": "设 $X_n$ 为两台可变针孔相机的有理成像映射之像的 Zariski 闭包。该映射为\n$$\n\\Theta_{3,(2,2),n}\\colon (\\mathbb P^3)^n\\times(\\mathbb P^{11})^2\n\\dashrightarrow (\\mathbb P^2\\times\\mathbb P^2)^n,\\qquad\n(q_\\bullet,A_1,A_2)\\longmapsto ([A_1q_j],[A_2q_j])_{j=1}^n .\n$$\n给定 $p=([x_j],[y_j])_{j=1}^n$，令 $M(p)$ 为第 $j$ 行等于 $(x_j\\otimes y_j)^{\\mathsf T}$ 的 $n\\times9$ 矩阵。列用 $x_j$ 与 $y_j$ 的坐标对 $(a,b)$ 按字典序编号。每选取八个互异的行组成 $I$，构造向量 $c_I$，其第 $k$ 个分量（从 $0$ 编号）为 $(-1)^k\\det M_{I,\\widehat{k}}$，其中 $M_{I,\\widehat{k}}$ 由保留 $I$ 中的行并删除第 $k$ 列得到。再令 $3\\times3$ 矩阵 $F_I$ 的元素满足 $(F_I)_{ba}=(c_I)_{(a,b)}$。\n\n对每个整数 $n>8$ 和每个这样的配置 $p$，$p\\in X_n$ 是否等价于 $M(p)$ 的所有 $9\\times9$ 子式及所有八点行列式 $\\det F_I$ 同时为零？",
+      "title": "两台针孔相机像簇的集合论方程"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-070925-90DA-two-pinhole-camera-image-variety-equations",
+  "review_scope": {
+    "boundary_cases": "The first quantified case is n = 9. Degenerate camera parameters in the domain, repeated image points, and vanishing cofactor vectors are covered. The rational map is evaluated only where its projective outputs exist.",
+    "correspondence": {
+      "conclusion": "For every n at least nine and every ordered configuration, closed-image membership is equivalent to all maximal Segre minors and all eight-point cofactor determinants vanishing.",
+      "correspondence": "ImagingDomain, theta, and imageClosure encode the left side. segreMatrix, signedCofactor, cofactorMatrix, and equations encode both families on the right. wishpool_target_prop quantifies n and p and states the iff.",
+      "definitions": "Definition 4.1 and equations (26)–(27) specify the varying projective cameras and the image closure. Equations (4), (13), and (37)–(38) specify the tensor rows and the cofactor reshape.",
+      "hypotheses": "The base field is complex. The map uses two projective 3 by 4 cameras, shared across the world points, on the domain where both products at each point are nonzero.",
+      "reviewer": "site-review--GbOrrGPgd_Irht8PxCRN9GVdw95hzMg8LKFwmkfp2A",
+      "scope": "The review covers the set of complex points of the closed variable-camera image in Example 4.6. Local equations, scheme-theoretic equations, ideal generators, Gröbner bases, other camera models, and exact reconstruction have separate scopes.",
+      "source_statement": "Alstad, Duff, and Katzman, arXiv:2606.31965v1, Example 4.6, PDF p. 15 after equation (38), ask whether the eight-point constraints and Segre minors give set-theoretic equations for the closed two-pinhole image for every n > 8."
+    },
+    "dependencies": "The frozen target imports Mathlib. The source alignment uses Definition 4.1, the Segre matrix in equation (13), and Example 4.6 equations (37)–(38). The supplied proof reference is fixed separately.",
+    "domains": "The parameter space is the product of n complex projective 3-spaces and two complex projective 11-spaces with the nonzero-product condition. The ambient configuration space is n ordered pairs of complex projective plane points.",
+    "nonvacuity": "For every n ≥ 9, repeated world points with both cameras projecting the first three coordinates give a defined image. The row embeddings also exist for both sizes at every such n.",
+    "preparer": "site-publication-661bbb8af57f0edf439a2f60f4f328877f669d03",
+    "reviewer": "site-review--GbOrrGPgd_Irht8PxCRN9GVdw95hzMg8LKFwmkfp2A",
+    "source_sha256": "be743bbbcdcb37cc35d2e1b2d872a76fd7fe5555c5aaf58578ed972962211da1",
+    "target_digest": "74cc3ac73dae320e8bb647b4c71fef8c62e604dce297bbc24185bfa5678afb45"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Alstad",
+      "Timothy Duff",
+      "Mordechai Katzman"
+    ],
+    "locator": "Example 4.6, PDF pp. 14–15, especially the question after Eq. (38) on p. 15. Definition 4.1 and Eq. (27) on p. 12 define the imaging map.",
+    "path": "README.md",
+    "prior_credit": "Alstad, Duff, and Katzman give the eight-point hypersurface equation in Eq. (38) and pose the question for n > 8. TrureTuring proves the set-theoretic equivalence for every n ≥ 9 in D5.S3.Geometry.FlatlandImageEquations.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "661bbb8af57f0edf439a2f60f4f328877f669d03",
+    "sha256": "be743bbbcdcb37cc35d2e1b2d872a76fd7fe5555c5aaf58578ed972962211da1"
+  },
+  "source_digest": "be743bbbcdcb37cc35d2e1b2d872a76fd7fe5555c5aaf58578ed972962211da1",
+  "sources": {
+    "README.md": {
+      "sha256": "be743bbbcdcb37cc35d2e1b2d872a76fd7fe5555c5aaf58578ed972962211da1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- The signed maximal minor obtained by deleting column j. -/\nnoncomputable def TwoPinholeImage.signedCofactor {R : Type*} [CommRing R] {d : ℕ}\n    (M : Matrix (Fin d) (Fin (d + 1)) R) (j : Fin (d + 1)) : R :=\n  (-1) ^ (j.val) * (M.submatrix id j.succAbove).det\n\n/-- Domain of the rational imaging map, where both camera images are defined. -/\nnoncomputable def TwoPinholeImage.ImagingDomain (n : ℕ) :=\n  {s : (Fin n → (Projectivization ℂ (Fin 4 → ℂ))) × (Fin 2 → (Projectivization ℂ (Matrix (Fin 3) (Fin 4) ℂ))) //\n    ∀ j : Fin n, ∀ i : Fin 2, (s.2 i).rep *ᵥ (s.1 j).rep ≠ 0}\n\n/-- Definition 4.1 with N = 3 and m = (2,2), on its domain of definition. -/\nnoncomputable def TwoPinholeImage.theta {n : ℕ}\n    (s : TwoPinholeImage.ImagingDomain n) :\n    (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ)) :=\n  fun j i => Projectivization.mk ℂ ((s.val.2 i).rep *ᵥ (s.val.1 j).rep) (s.property j i)\n\n/-- Homogeneous coordinates for all 2n image points, using Mathlib representatives. -/\nnoncomputable def TwoPinholeImage.coordinates {n : ℕ}\n    (p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) :\n    ((Fin n × Fin 2) × Fin 3) → ℂ :=\n  fun k => (p k.1.1 k.1.2).rep k.2\n\n/-- A polynomial separately homogeneous in each of the 2n projective blocks. -/\ndef TwoPinholeImage.Multihomogeneous {n : ℕ}\n    (f : (MvPolynomial ((Fin n × Fin 2) × Fin 3) ℂ)) : Prop :=\n  ∃ degree : Fin n × Fin 2 → ℕ, ∀ b : Fin n × Fin 2,\n    f.IsWeightedHomogeneous (fun k => if k.1 = b then (1 : ℕ) else 0) (degree b)\n\n/-- Zariski closure in the product of projective spaces, by multihomogeneous vanishing. -/\nnoncomputable def TwoPinholeImage.imageClosure (n : ℕ) :\n    Set ((Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) :=\n  {p | ∀ f : (MvPolynomial ((Fin n × Fin 2) × Fin 3) ℂ),\n    TwoPinholeImage.Multihomogeneous f →\n    (∀ s : TwoPinholeImage.ImagingDomain n,\n      MvPolynomial.eval (TwoPinholeImage.coordinates (TwoPinholeImage.theta s)) f = 0) →\n    MvPolynomial.eval (TwoPinholeImage.coordinates p) f = 0}\n\n/-- The n by 9 Segre matrix: x-coordinate first, y-coordinate second. -/\nnoncomputable def TwoPinholeImage.segreMatrix {n : ℕ}\n    (p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) : Matrix (Fin n) (Fin 9) ℂ :=\n  fun j k => (p j 0).rep ((finProdFinEquiv : Fin 3 × Fin 3 ≃ Fin 9).symm k).1 *\n    (p j 1).rep ((finProdFinEquiv : Fin 3 × Fin 3 ≃ Fin 9).symm k).2\n\n/-- Column vectorization: the entry F(b,a) pairs with x(a)y(b). -/\nnoncomputable def TwoPinholeImage.cofactorMatrix {n : ℕ}\n    (p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) (I : Fin 8 ↪ Fin n) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  fun b a =>\n    TwoPinholeImage.signedCofactor\n      ((TwoPinholeImage.segreMatrix p).submatrix I id) (finProdFinEquiv (a,b))\n\n/-- Every 9 by 9 Segre minor and every eight-point cofactor determinant vanish. -/\ndef TwoPinholeImage.equations {n : ℕ}\n    (p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ))) : Prop :=\n  (∀ J : Fin 9 ↪ Fin n, Matrix.det ((TwoPinholeImage.segreMatrix p).submatrix J id) = 0) ∧\n  (∀ I : Fin 8 ↪ Fin n, Matrix.det (TwoPinholeImage.cofactorMatrix p I) = 0)\n\n/-- The set-theoretic question in Example 4.6 for every configuration with n > 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 9 ≤ n →\n    ∀ p : (Fin n → Fin 2 → Projectivization ℂ (Fin 3 → ℂ)),\n      p ∈ TwoPinholeImage.imageClosure n ↔ TwoPinholeImage.equations p\n",
+    "state": "preparing",
+    "target_digest": "74cc3ac73dae320e8bb647b4c71fef8c62e604dce297bbc24185bfa5678afb45"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero matrix has no projective class. A lower-rank or coincident pair is permitted wherever its products are nonzero. Products equal to zero are outside the domain.",
+      "clause": "complex-camera-domain",
+      "conclusion": "This subtype is the domain of definition for the specialized map, and both view coordinates exist for every world point in it.",
+      "definitions": "Projectivization takes a nonzero complex four-vector for each world point and a nonzero complex 3 by 4 matrix for each camera, each modulo nonzero scalar.",
+      "dependencies": "The corresponding matrix dimensions, scaling and products are in Definition 4.1 and equations (26)–(27). Lean uses Mathlib Projectivization and Matrix.mulVec.",
+      "hypotheses": "The subtype tests every product of a camera representative and a world-point representative for nonvanishing. Scaling either input preserves that test.",
+      "nonvacuity": "Two rank-three projections onto the first three coordinates and any number of copies of the first coordinate point give a domain input.",
+      "quantifiers": "The input consists of one ordered pair of camera classes and one world point per label. Every camera-point pair must have a nonzero product.",
+      "scope_and_credit": "This is the variable-camera domain of Alstad, Duff, and Katzman’s Definition 4.1, specialized to Example 4.6. The full-rank wording in Problem 1.1 concerns different cameras and a different question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Human labels start at one and Lean labels start at zero. Each is an ordered finite indexing of the same cameras and corresponding points.",
+      "clause": "imaging-map",
+      "conclusion": "The formula takes the projective class of A_i q_j in the j-th pair and i-th view, as in the specialized equation (27).",
+      "definitions": "A complex 3 by 4 matrix has twelve coordinates, so its projectivization is P¹¹. Projectivization of the three output coordinates is P².",
+      "dependencies": "Definition 4.1 and equation (27) specialize with N equal to 3 and both m entries equal to 2. Lean evaluates the corresponding matrix-vector products.",
+      "hypotheses": "The source subtype supplies the precise nonzero proof used by Projectivization.mk at each pair of indices.",
+      "nonvacuity": "An input using the first coordinate point and two projections onto the first three coordinates yields a nonzero image in both views for every label.",
+      "quantifiers": "For each n the map takes an input in ImagingDomain n and sends every ordered world-point and camera index to one projective image point.",
+      "scope_and_credit": "The authors define the variable-camera imaging map. The formal target names that map and uses its closed image in the specific two-camera case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Configurations reached only as limits remain eligible. Multihomogeneity makes the vanishing test well-defined under separate nonzero rescalings of the projective blocks.",
+      "clause": "closed-image",
+      "conclusion": "Membership in imageClosure requires all these polynomials to vanish at the candidate point, which is the common-zero-locus description of Zariski closure.",
+      "definitions": "A separate weight for each world-point and camera block defines multihomogeneity on the product of 2n projective planes. The coordinates are projective representatives.",
+      "dependencies": "Lean uses MvPolynomial.eval, blockwise IsWeightedHomogeneous and the coordinate extraction at Target.lean lines 21–31. Definition 4.1 specifies the closed image.",
+      "hypotheses": "Only a multihomogeneous polynomial that evaluates to zero at theta s for every admissible s constrains closure membership.",
+      "nonvacuity": "Every actual value theta s belongs to its closure by the defining universal implication. The camera domain admits actual inputs.",
+      "quantifiers": "At each labelled image configuration the predicate tests every complex polynomial that is separately homogeneous and vanishes at every defined image.",
+      "scope_and_credit": "Alstad, Duff, and Katzman ask for equations for the closed image. This clause preserves that set of complex points and leaves exact reconstruction as a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rows may repeat or be linearly dependent. Nonzero changes of either projective representative only rescale the corresponding row.",
+      "clause": "segre-matrix",
+      "conclusion": "The tensor-product row written in equation (13) and in Example 4.6 is exactly the row of segreMatrix at j after specialization.",
+      "definitions": "The entry indexed by j and (a,b) is the a-coordinate of the first vector times the b-coordinate of the second vector. The second coordinate label varies fastest.",
+      "dependencies": "The source is equations (4), (13) and the vectorized pairing after equation (37). Lean uses finProdFinEquiv and the Mathlib representative of each point.",
+      "hypotheses": "The two input factors at each label are complex projective points. Each chosen representative is a nonzero three-vector.",
+      "nonvacuity": "Equal pairs of first coordinate points give a Segre matrix with rank one. Taking all nine pairs of coordinate points at n equal to nine yields nine independent rows.",
+      "quantifiers": "The matrix has a row for every point label j and a column for every pair of coordinate labels of the two image vectors.",
+      "scope_and_credit": "The authors’ Segre matrix supplies the maximal minors in the question. Both the frozen conventions and the cofactor reshape use the same tensor coordinate order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a selected block has rank below eight its cofactor vector is zero. Row reordering can flip the entire vector sign and leaves determinant vanishing invariant.",
+      "clause": "eight-point-cofactor",
+      "conclusion": "The determinant of the reshaped cofactor vector is the polynomial eight-point equation from equation (38) on that subset of correspondences.",
+      "definitions": "Signed cofactors use the zero-based omitted column and succAbove. Reshaping with row b and column a gives the convention y_j transposed times F_I times x_j.",
+      "dependencies": "Example 4.6 uses Cramer’s rule and the vectorization after equation (37). Target.lean lines 5–8 supply the signed deleted-column determinant used in this fragment.",
+      "hypotheses": "The selected row labels are distinct. The definition requires no full-rank hypothesis on a selected matrix or on the whole configuration.",
+      "nonvacuity": "Eight distinct coordinate pairs can give eight independent Segre rows, producing a nonzero cofactor vector. The definition also covers all rank-deficient choices.",
+      "quantifiers": "Every injection of eight row labels into the n labels selects a block, and every one of the nine columns gives a signed cofactor for that block.",
+      "scope_and_credit": "Alstad, Duff, and Katzman give equation (38) for eight points. Applying that polynomial to each eight-row restriction is the equation family tested for larger n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vanishing remains invariant when an eight-row block has zero cofactors or a nine-row block has zero determinant. Zero vectors are excluded as representatives.",
+      "clause": "homogeneous-representatives",
+      "conclusion": "Each selected Segre minor scales by the corresponding product of row factors. Each eight-point determinant scales by the cube of its selected row-factor product.",
+      "definitions": "The segreMatrix definition uses Mathlib rep for the two projective factors. All representatives of each factor are nonzero and agree up to scale.",
+      "dependencies": "Equation (4) of the paper uses the Segre embedding on projective classes. Target.lean lines 48–60 apply determinants to the rows built from reps.",
+      "hypotheses": "The two independently chosen scales at a given row must be nonzero, and their product is the scale of the tensor-product row.",
+      "nonvacuity": "Each projective factor has a representative. Choosing the first coordinate vector or any nonzero scalar multiple checks the same projective point.",
+      "quantifiers": "For every projective pair, changing either representative by any nonzero scalar preserves whether every equation vanishes.",
+      "scope_and_credit": "This is independence of the projective coordinate choices in the authors’ equations. The formal statement consequently needs only one representative per factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to nine there is one nine-row subset up to permutation and nine eight-row subsets. Equation (38) already describes the separate n equal to eight case.",
+      "clause": "set-theoretic-equivalence",
+      "conclusion": "The iff asserts both closure membership implies simultaneous vanishing and simultaneous vanishing implies closure membership, on the whole ambient product.",
+      "definitions": "All nine-row minors retain the nine Segre columns. All eight-row equations take the determinant of the corresponding reshaped cofactor vector.",
+      "dependencies": "The two sides use Definition 4.1, equation (13), equation (38), and all the preceding frozen definitions. The Lean code states an iff between membership and a conjunction.",
+      "hypotheses": "The size bound is equivalent to the source’s n > 8. No generic-position, distinct-image-point, fixed-camera or rank hypothesis is imposed on p.",
+      "nonvacuity": "At every admissible n both row-subset families exist. Repeated pairs of first coordinate image points give an actual image configuration, and the coordinate-pair basis at n equal to nine gives a nonzero maximal minor.",
+      "quantifiers": "Every natural n with 9 ≤ n and every ordered n-tuple of pairs of complex projective image points are quantified. Both finite row-subset families are universal.",
+      "scope_and_credit": "The question is the set-theoretic part of Example 4.6, after equation (38). The positive result belongs to the pinned TrureTuring declaration. The local and scheme-theoretic descriptions, ideal generation and Gröbner-basis questions have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e086b0401b5a5815e1d4d58447275d1193d4151ad1d175f68c449e3a16a3f2e",
+  "repository": "lean4human/L4H-20261210-070925-90DA-two-pinhole-camera-image-variety-equations",
+  "reviewer_operation": "site-review--GbOrrGPgd_Irht8PxCRN9GVdw95hzMg8LKFwmkfp2A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen statement and hypotheses with Alstad, Duff, and Katzman, arXiv:2606.31965v1, pp. 2–3, 5, 12, and 14–15. The seven clauses cover the complex variable-camera domain, the specialized map and closed image, representatives and tensor rows, the signed cofactor and reshape, and the all-configuration biconditional with both equation families. The n > 8 qualification is in the question immediately after equation (38). The same paragraph explicitly lists the other kinds of descriptions, which are separate from the set-theoretic clause. The frozen Lean statement and all clause excerpts were checked against the revision named in this request.",
+  "source_digest": "be743bbbcdcb37cc35d2e1b2d872a76fd7fe5555c5aaf58578ed972962211da1",
+  "target_id": "proposition"
+}

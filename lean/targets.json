@@ -24,6 +24,30 @@
           "value": "若命题成立，只用图像点的坐标即可通过多项式方程判定配置是否属于两台可变相机的成像闭包。"
         }
       },
+      "review": {
+        "boundary_cases": "The first quantified case is n = 9. Degenerate camera parameters in the domain, repeated image points, and vanishing cofactor vectors are covered. The rational map is evaluated only where its projective outputs exist.",
+        "correspondence": {
+          "conclusion": "For every n at least nine and every ordered configuration, closed-image membership is equivalent to all maximal Segre minors and all eight-point cofactor determinants vanishing.",
+          "correspondence": "ImagingDomain, theta, and imageClosure encode the left side. segreMatrix, signedCofactor, cofactorMatrix, and equations encode both families on the right. wishpool_target_prop quantifies n and p and states the iff.",
+          "definitions": "Definition 4.1 and equations (26)–(27) specify the varying projective cameras and the image closure. Equations (4), (13), and (37)–(38) specify the tensor rows and the cofactor reshape.",
+          "hypotheses": "The base field is complex. The map uses two projective 3 by 4 cameras, shared across the world points, on the domain where both products at each point are nonzero.",
+          "reviewer": "site-review--GbOrrGPgd_Irht8PxCRN9GVdw95hzMg8LKFwmkfp2A",
+          "scope": "The review covers the set of complex points of the closed variable-camera image in Example 4.6. Local equations, scheme-theoretic equations, ideal generators, Gröbner bases, other camera models, and exact reconstruction have separate scopes.",
+          "source_statement": "Alstad, Duff, and Katzman, arXiv:2606.31965v1, Example 4.6, PDF p. 15 after equation (38), ask whether the eight-point constraints and Segre minors give set-theoretic equations for the closed two-pinhole image for every n > 8."
+        },
+        "dependencies": "The frozen target imports Mathlib. The source alignment uses Definition 4.1, the Segre matrix in equation (13), and Example 4.6 equations (37)–(38). The supplied proof reference is fixed separately.",
+        "domains": "The parameter space is the product of n complex projective 3-spaces and two complex projective 11-spaces with the nonzero-product condition. The ambient configuration space is n ordered pairs of complex projective plane points.",
+        "evidence": {
+          "audit_sha256": "3ab1e9cc8bc8cc396be0a6bbd1d7513fc3536c41832eac9454532653d9727bc2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4e086b0401b5a5815e1d4d58447275d1193d4151ad1d175f68c449e3a16a3f2e"
+        },
+        "nonvacuity": "For every n ≥ 9, repeated world points with both cameras projecting the first three coordinates give a defined image. The row embeddings also exist for both sizes at every such n.",
+        "preparer": "site-publication-661bbb8af57f0edf439a2f60f4f328877f669d03",
+        "reviewer": "site-review--GbOrrGPgd_Irht8PxCRN9GVdw95hzMg8LKFwmkfp2A",
+        "source_sha256": "be743bbbcdcb37cc35d2e1b2d872a76fd7fe5555c5aaf58578ed972962211da1",
+        "target_digest": "74cc3ac73dae320e8bb647b4c71fef8c62e604dce297bbc24185bfa5678afb45"
+      },
       "source": {
         "authors": [
           "Colin Alstad",
@@ -36,7 +60,7 @@
         "revision": "661bbb8af57f0edf439a2f60f4f328877f669d03",
         "sha256": "be743bbbcdcb37cc35d2e1b2d872a76fd7fe5555c5aaf58578ed972962211da1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "74cc3ac73dae320e8bb647b4c71fef8c62e604dce297bbc24185bfa5678afb45"
     }
   }
